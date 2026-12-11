@@ -195,13 +195,16 @@
               <label for="f-region">매장 지역(시·도)<span class="req" aria-hidden="true">*</span></label>
               <select id="f-region" name="region" required aria-describedby="e-region">
                 <option value="">선택해 주세요</option>
-                <option>서울</option><option>경기</option><option>인천</option><option>그 밖의 지역</option>
+                <option>서울</option><option>경기</option><option>인천</option>
+                <optgroup label="그 밖의 지역"><option>부산</option><option>대구</option><option>광주</option><option>대전</option><option>울산</option><option>세종</option><option>강원</option><option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option><option>경남</option><option>제주</option></optgroup>
               </select>
               <span class="err" id="e-region" role="alert"></span>
             </div>
             <div class="field">
-              <label for="f-district">구·시·군<span class="req" aria-hidden="true">*</span></label>
-              <input id="f-district" name="district" type="text" maxlength="30" placeholder="예: 송파구" required aria-describedby="e-district">
+              <label for="f-district">시·군·구<span class="req" aria-hidden="true">*</span></label>
+              <select id="f-district" name="district" required disabled aria-describedby="e-district">
+                <option value="">시·도를 먼저 골라 주세요</option>
+              </select>
               <span class="err" id="e-district" role="alert"></span>
             </div>
             <div class="field">
@@ -285,6 +288,7 @@
 </footer>
 
 <script src="assets/js/config.js"></script>
+<script src="assets/js/regions.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

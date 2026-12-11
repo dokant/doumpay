@@ -62,12 +62,33 @@
     phone.value = out;
   });
 
+  // 시·도를 고르면 그 지역 시·군·구 목록 채우기 (regions.js)
+  var regionSel = form.elements.region, districtSel = form.elements.district;
+  function fillDistricts() {
+    var list = [];
+    (window.KR_REGIONS || []).forEach(function (r) { if (r[0] === regionSel.value) list = r[1]; });
+    districtSel.innerHTML = "";
+    var first = document.createElement("option");
+    first.value = "";
+    first.textContent = regionSel.value ? "선택해 주세요" : "시·도를 먼저 골라 주세요";
+    districtSel.appendChild(first);
+    list.forEach(function (name) {
+      var o = document.createElement("option");
+      o.textContent = name;
+      districtSel.appendChild(o);
+    });
+    districtSel.disabled = !list.length;
+    if (list.length === 1) districtSel.value = list[0]; // 세종처럼 하나뿐이면 자동 선택
+  }
+  regionSel.addEventListener("change", fillDistricts);
+  fillDistricts();
+
   var rules = {
     store: function (v) { return v.trim().length >= 2 || "상호를 적어 주세요."; },
     owner: function (v) { return v.trim().length >= 2 || "성함을 적어 주세요."; },
     phone: function (v) { return /^01[016789]\d{7,8}$/.test(digits(v)) || "휴대폰 번호를 확인해 주세요. (예: 010-1234-5678)"; },
     region: function (v) { return !!v || "시·도를 골라 주세요."; },
-    district: function (v) { return v.trim().length >= 2 || "구·시·군을 적어 주세요. (예: 송파구)"; },
+    district: function (v) { return !!v || "시·군·구를 골라 주세요."; },
     industry: function (v) { return !!v || "업종을 골라 주세요."; }
   };
 
