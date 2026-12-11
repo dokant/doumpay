@@ -290,6 +290,19 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .selfcheck .btn { margin-top: 10px; }
 @media (max-width: 1024px) { .steps.steps-3 { grid-template-columns: 1fr; } }
 
+/* ---------- 링크 모음(/start) ---------- */
+.start { padding: 40px 0 56px; }
+.start-wrap { max-width: 560px; text-align: center; }
+.start-mark { border-radius: 18px; }
+.start-title { font-size: 26px; margin: 14px 0 6px; }
+.start-actions { display: grid; gap: 10px; margin: 22px 0 34px; }
+.start-actions .btn { width: 100%; }
+.start-sub { font-size: 18px; margin: 0 0 14px; }
+.start-list { display: grid; gap: 10px; text-align: left; }
+.start-link { padding: 18px 20px; }
+.start-link h3 { margin: 8px 0 0; font-size: 17px; }
+.start-note { margin-top: 26px; font-size: 14px; color: var(--muted); }
+
 /* ---------- 첫 화면 등장 ---------- */
 [data-enter] > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
 [data-enter] > *:nth-child(2) { animation-delay: .12s; }

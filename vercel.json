@@ -1,8 +1,54 @@
 {
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "doumpay-jet.vercel.app" }], "destination": "https://cmspa.cloud/campaign.html?src=qr_old", "permanent": false },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "doumpay-jet.vercel.app" }], "destination": "https://cmspa.cloud/campaign.html?src=qr_old", "permanent": false },
-    { "source": "/", "has": [{ "type": "host", "value": "www.cmspa.cloud" }], "destination": "https://cmspa.cloud/", "permanent": true },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "www.cmspa.cloud" }], "destination": "https://cmspa.cloud/:path*", "permanent": true }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "doumpay-jet.vercel.app"
+        }
+      ],
+      "destination": "https://cmspa.cloud/campaign.html?src=qr_old",
+      "permanent": false
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "doumpay-jet.vercel.app"
+        }
+      ],
+      "destination": "https://cmspa.cloud/campaign.html?src=qr_old",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cmspa.cloud"
+        }
+      ],
+      "destination": "https://cmspa.cloud/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cmspa.cloud"
+        }
+      ],
+      "destination": "https://cmspa.cloud/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/start",
+      "destination": "/start.html"
+    }
   ]
 }
