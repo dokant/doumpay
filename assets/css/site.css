@@ -96,7 +96,7 @@ section { padding: 96px 0; }
 
 /* ---------- 첫 화면 ---------- */
 .hero { padding: 72px 0 88px; }
-@media (min-width: 1025px) { .hero { min-height: calc(100svh - 73px); display: flex; align-items: center; } .hero .wrap { width: 100%; } }
+@media (min-width: 1025px) { .hero { padding: 56px 0 80px; } } /* 첫 화면 높이를 내용에 맞춰 제목이 위쪽에 오게 (B5) */
 .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
 .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--tint); color: var(--brand-ink); font-weight: 700; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
@@ -269,13 +269,14 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .site-footer h3 { color: #fff; font-size: 15px; margin-bottom: 12px; }
 .site-footer ul { list-style: none; display: grid; gap: 0; }
 .site-footer a { color: #d9e1ea; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
-.site-footer .footer-addr a { min-height: 0; display: inline; }
+.site-footer .footer-addr a { min-height: 0; display: inline-block; padding: 10px 4px; margin: -10px -4px; } /* 누르는 높이 44px 안팎 (B7) */
 .site-footer a:hover { text-decoration: underline; }
 .site-footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; font-size: 13px; color: #8fa0b3; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .footer-addr { margin-top: 16px; line-height: 1.8; }
 
 /* 휴대폰 하단 신청 막대 */
 .mobile-cta { display: none; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; } /* B7 */
 
 /* ---------- 첫 화면 등장 ---------- */
 [data-enter] > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
@@ -320,6 +321,8 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   .brand-name small { display: none; }
   .info th { width: 88px; }
   body.has-mobile-cta { padding-bottom: 76px; }
-  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(251,248,244,.96); border-top: 1px solid var(--line); padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); }
-  .mobile-cta .btn { width: 100%; }
+  .mobile-cta { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(251,248,244,.97); border-top: 1px solid var(--line); padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); transition: transform .2s ease; }
+  .mobile-cta .btn { width: 100%; min-height: 52px; padding: 0 12px; }
+  .mobile-cta .btn:hover { transform: none; }
+  .mobile-cta.away { transform: translateY(110%); } /* 신청서가 화면에 보이는 동안 숨김 */
 }

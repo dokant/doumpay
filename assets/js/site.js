@@ -187,3 +187,10 @@
       });
   });
 })();
+
+// 휴대폰 하단 신청 막대: 신청서(#apply)가 화면에 보이면 내려서 가리지 않게
+(function () {
+  var bar = document.querySelector(".mobile-cta"), target = document.getElementById("apply");
+  if (!bar || !target || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) { bar.classList.toggle("away", es[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(target);
+})();
