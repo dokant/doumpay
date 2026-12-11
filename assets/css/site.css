@@ -303,6 +303,9 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .start-link h3 { margin: 8px 0 0; font-size: 17px; }
 .start-note { margin-top: 26px; font-size: 14px; color: var(--muted); }
 
+/* ---------- 상권 쪽: 큰 글씨(전통시장) ---------- */
+.area-big p, .area-big li, .area-big summary { font-size: 1.12em; line-height: 1.7; }
+
 /* ---------- 첫 화면 등장 ---------- */
 [data-enter] > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
 [data-enter] > *:nth-child(2) { animation-delay: .12s; }
