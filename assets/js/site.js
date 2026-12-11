@@ -176,6 +176,7 @@
         document.getElementById("ticket").textContent = res.id;
         form.hidden = true;
         done.hidden = false;
+        if (window.kcmspaTrack) window.kcmspaTrack("lead");
         done.setAttribute("tabindex", "-1");
         done.focus();
       })
