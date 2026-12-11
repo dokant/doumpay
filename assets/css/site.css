@@ -278,6 +278,18 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .mobile-cta { display: none; }
 .more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; } /* B7 */
 
+/* ---------- 정산 가이드(주제 쪽) ---------- */
+.steps.steps-3 { grid-template-columns: repeat(3, 1fr); }
+.numlist { list-style: none; counter-reset: n; display: grid; gap: 18px; }
+.numlist li { position: relative; padding-left: 52px; color: var(--muted); font-size: 17px; }
+.numlist li strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 2px; }
+.numlist li::before { counter-increment: n; content: counter(n); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--brand-ink); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.selfcheck { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); display: grid; gap: 4px; }
+.selfcheck .check { font-size: 17px; border-bottom: 1px solid var(--line); padding: 12px 0; }
+.selfcheck-result { margin-top: 14px; font-weight: 700; font-size: 18px; color: var(--ink); min-height: 28px; }
+.selfcheck .btn { margin-top: 10px; }
+@media (max-width: 1024px) { .steps.steps-3 { grid-template-columns: 1fr; } }
+
 /* ---------- 첫 화면 등장 ---------- */
 [data-enter] > * { animation: enter .7s cubic-bezier(.2,.7,.2,1) both; }
 [data-enter] > *:nth-child(2) { animation-delay: .12s; }

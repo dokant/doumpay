@@ -194,3 +194,16 @@
   if (!bar || !target || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(function (es) { bar.classList.toggle("away", es[0].isIntersecting); }, { rootMargin: "0px 0px -20% 0px" }).observe(target);
 })();
+
+// 10초 셀프 체크 (정산 가이드)
+(function () {
+  var box = document.querySelector("[data-selfcheck]");
+  if (!box) return;
+  var out = box.querySelector("[data-result]"), cta = box.querySelector("[data-result-cta]");
+  var msg = ["해당하는 것이 없네요. 잘 챙기고 계십니다.", "1개 — 한 번 점검해 보세요.", "2개 — 한 번 점검해 보세요.", "3개 — 지금 신청하시길 권해 드립니다.", "4개 — 지금 신청하시길 권해 드립니다."];
+  box.addEventListener("change", function () {
+    var n = box.querySelectorAll('input[type="checkbox"]:checked').length;
+    out.textContent = msg[n];
+    cta.hidden = n === 0;
+  });
+})();
