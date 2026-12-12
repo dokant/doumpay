@@ -354,3 +354,13 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   .mobile-cta .btn:hover { transform: none; }
   .mobile-cta.away { transform: translateY(110%); } /* 신청서가 화면에 보이는 동안 숨김 */
 }
+
+/* 2026-12-12 정산 상식 보강: 일곱 가지·용어 풀이 */
+.note { margin-top: 24px; color: var(--muted); font-size: 16px; border-left: 4px solid var(--brand-ink); padding: 4px 0 4px 16px; }
+.card-note { border-style: dashed; background: transparent; }
+.terms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; margin-top: 8px; }
+.terms > div { padding: 18px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.terms dt { font-weight: 800; font-size: 18px; color: var(--ink); }
+.terms dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
+.terms > div:target { background: #fff8e6; }
+@media (max-width: 760px) { .terms { grid-template-columns: 1fr; } }
