@@ -15,7 +15,13 @@
            (넣지 않고 켜면 1·2단과 '어디서 알게 되셨나요'만 나옵니다)
 
    3) channels: 협회 채널 주소. 주소를 넣은 채널만 바닥글·안내 쪽에 나타나고, 빈 값("")이면 숨깁니다.
-      https:// 로 시작하는 주소만 씁니다. */
+      https:// 로 시작하는 주소만 씁니다.
+
+   4) posters: 홈페이지에 보일 포스터 그림(시각보강 V-7). 그림 파일은 site/assets/img/poster/ 에 넣고
+      파일 이름을 적습니다. 비어 있으면([]) campaign·guide 쪽의 포스터 칸 자체가 숨습니다.
+      예: posters: [{ file: "poster01.png", alt: "그림 설명(화면낭독기용)", caption: "그림 아래 한 줄(선택)" }]
+      파일 이름은 영문·숫자·_·-·. 만, png·jpg·webp만 받습니다.
+      그림 속 글자도 금지 표현 규칙(CLAUDE.md 3절)을 따릅니다. 올리기 전에 협회장 확인. */
 window.SITE_CONFIG = {
   applyEndpoint: "https://script.google.com/macros/s/AKfycbwtX-5l1e3B3F-ST4tHidDIv1mnnYLds75jFs4tDRjCMDUE6OmgjaLsCzwauY7Z4x9o/exec",
   phone: "010-7517-8192",
@@ -27,5 +33,6 @@ window.SITE_CONFIG = {
     kakao: "",       // 카카오톡 채널
     naverPlace: "",  // 네이버 플레이스
     daangn: ""       // 당근 비즈프로필
-  }
+  },
+  posters: []
 };
