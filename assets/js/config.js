@@ -23,7 +23,7 @@ window.SITE_CONFIG = {
   channels: {
     instagram: "https://www.instagram.com/cmspa_official/",
     threads: "https://www.threads.com/@cmspa_official",
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=61597169504129",
     kakao: "",       // 카카오톡 채널
     naverPlace: "",  // 네이버 플레이스
     daangn: ""       // 당근 비즈프로필
