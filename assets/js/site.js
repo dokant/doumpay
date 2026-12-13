@@ -1,4 +1,4 @@
-/* 카드가맹점정산보호협회 홈페이지 — 메뉴·신청서 v1.0 */
+/* 카드가맹점정산보호협회 홈페이지 — 메뉴·채널·신청서 v1.1 (2026-12-13: 1.7 채널 연결 자리, 신청서 '시행 보류' 스위치) */
 (function () {
   "use strict";
   var cfg = window.SITE_CONFIG || {};
@@ -24,6 +24,21 @@
     });
   }
 
+  /* ---------- 협회 채널 연결: config.js channels에 https 주소가 있는 것만 보이기 ---------- */
+  var ch = cfg.channels || {};
+  document.querySelectorAll("[data-channels]").forEach(function (box) {
+    var any = false;
+    box.querySelectorAll("a[data-channel]").forEach(function (a) {
+      var url = String(ch[a.getAttribute("data-channel")] || "").trim();
+      if (/^https:\/\/[^\s"<>]+$/.test(url)) {
+        a.setAttribute("href", url);
+        a.hidden = false;
+        any = true;
+      }
+    });
+    box.hidden = !any;
+  });
+
   /* ---------- 유입 경로(src) 기억: ?src=insta 등 ---------- */
   var SRC_KEY = "kcmspa_src";
   var params = new URLSearchParams(location.search);
@@ -47,6 +62,22 @@
   var form = document.getElementById("apply-form");
   if (!form) return;
   var status = document.getElementById("form-status");
+
+  // 1.7 새 항목 '시행 보류' 스위치(config.js consent17). 꺼져 있으면 새 항목은 숨긴 채 보내지도 않는다.
+  var c17 = cfg.consent17 === true;
+  var partnerBox = form.querySelector("[data-partner]");
+  // 받는 자 이름이 아직 자리 표시(중괄호 두 개 토큰·[확인 필요])면 스위치를 켜도 제3자 제공 칸은 숨겨 둔다
+  var partnerReady = !!partnerBox && !/\{\{|\[확인 필요\]/.test(partnerBox.textContent);
+  if (c17) {
+    form.querySelectorAll('[data-c17="off"]').forEach(function (el) { el.hidden = true; });
+    form.querySelectorAll('[data-c17="on"]').forEach(function (el) {
+      if (el === partnerBox && !partnerReady) return;
+      if (el.hasAttribute("data-heard-etc")) return; // '기타'를 고를 때만
+      el.hidden = false;
+    });
+    var heard = form.elements.heard_from, etcBox = form.querySelector("[data-heard-etc]");
+    if (heard && etcBox) heard.addEventListener("change", function () { etcBox.hidden = heard.value !== "etc"; });
+  }
   var startedAt = Date.now();
   form.elements.src.value = src || "direct";
 
@@ -161,6 +192,14 @@
       elapsed: Math.round((Date.now() - startedAt) / 1000),
       website: ""
     };
+    if (c17) {
+      var HEARD = ["forum", "merchant", "tax", "van", "flyer", "visit", "kakao", "naver", "local", "sns", "press", "friend", "etc"];
+      var hv = form.elements.heard_from ? form.elements.heard_from.value : "";
+      data.agree_stats = !!(form.elements.agree_stats && form.elements.agree_stats.checked);
+      if (partnerReady) data.agree_partner = !!(form.elements.agree_partner && form.elements.agree_partner.checked);
+      data.heard_from = HEARD.indexOf(hv) > -1 ? hv : "";
+      data.heard_etc = hv === "etc" ? form.elements.heard_etc.value.trim().slice(0, 40) : "";
+    }
 
     var submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;

@@ -364,3 +364,19 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .terms dd { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 .terms > div:target { background: #fff8e6; }
 @media (max-width: 760px) { .terms { grid-template-columns: 1fr; } }
+
+/* 2026-12-13 1.7 캠페인 반영: 이름+부제, 약속 목록, 동의 3단, 채널 연결, 바닥글 협회 성격 */
+[hidden] { display: none !important; } /* .field·바닥글 링크의 display보다 앞서도록 */
+.camp-tag { display: inline-flex; flex-direction: column; gap: 2px; background: var(--tint); color: var(--brand-ink); border-radius: 14px; padding: 10px 16px; max-width: 100%; }
+.camp-tag strong { font-size: 16px; font-weight: 800; }
+.camp-tag span { font-size: 15px; font-weight: 600; color: var(--ink); }
+.promise { list-style: none; margin-top: 28px; display: grid; gap: 10px; max-width: 860px; }
+.promise li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
+.promise strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 2px; }
+.consent-extra { display: grid; gap: 4px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.consent-note { font-size: 14px; color: var(--muted); line-height: 1.6; border-top: 1px dashed var(--line); padding-top: 12px; }
+.consent-note p + p { margin-top: 4px; }
+.footer-sns { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
+.site-footer .legal .footer-note { flex: 1 1 100%; margin: 0; line-height: 1.7; }
+.self-steps .note { margin-top: 20px; }
+.start-steps { margin-top: 10px; font-size: 15px; color: var(--muted); }
